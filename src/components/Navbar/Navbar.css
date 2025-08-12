@@ -1,0 +1,15 @@
+.custom-navbar {
+  background-color: #222; /* Dark background for whole navbar */
+}
+
+.custom-brand {
+  background-color: #ff9800; /* Orange brand section */
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  color: white !important;
+}
+
+.custom-brand:hover {
+  background-color: #e68900; /* Darker orange on hover */
+}
