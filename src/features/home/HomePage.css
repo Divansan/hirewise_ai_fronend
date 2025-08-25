@@ -1,0 +1,303 @@
+/* HomePage.css - Full Styles with Updated Feature Cards */
+:root {
+  --primary: #4F46E5;
+  --secondary: #10B981;
+  --accent: #F59E0B;
+  --text: #1F2937;
+  --light: #F9FAFB;
+  --dark: #111827;
+  
+  /* New professional card colors */
+  --card-1: #F0F9FF;  /* Light blue background */
+  --card-1-border: #3B82F6; /* Blue border */
+  --card-1-text: #1D4ED8; /* Dark blue text */
+  
+  --card-2: #F0FDF4;  /* Light green background */
+  --card-2-border: #10B981; /* Green border */
+  --card-2-text: #047857; /* Dark green text */
+  
+  --card-3: #FEFCE8;  /* Light amber background */
+  --card-3-border: #F59E0B; /* Amber border */
+  --card-3-text: #B45309; /* Dark amber text */
+}
+
+/* Base Styles */
+.home-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', system-ui, sans-serif;
+  padding: 0 1rem;
+  color: var(--text);
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.weather-info, .app-info {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.temperature {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.weather-condition {
+  color: #6B7280;
+  font-size: 0.9rem;
+}
+
+.time {
+  font-weight: 600;
+}
+
+.date {
+  color: #6B7280;
+  font-size: 0.9rem;
+}
+
+/* Hero Section */
+.hero-section {
+  text-align: center;
+  padding: 3rem 0;
+  margin: 2rem 0;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.hero-description {
+  font-size: 1.25rem;
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+  color: #4B5563;
+}
+
+.highlight {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.search-container {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.search-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.search-btn:hover {
+  background: #4338CA;
+}
+
+/* Features Section - Updated with Professional Colors */
+/* Replace your existing feature card styles with this: */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 0 auto;
+  max-width: 1100px;
+}
+
+.feature-card {
+  padding: 2rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+/* Precision Matching - Blue */
+.feature-card:nth-child(1) {
+  background: #F0F9FF;
+  border-top: 4px solid #3B82F6;
+}
+.feature-card:nth-child(1) h3 {
+  color: #1D4ED8;
+}
+
+/* Market Insights - Green */
+.feature-card:nth-child(2) {
+  background: #F0FDF4;
+  border-top: 4px solid #10B981;
+}
+.feature-card:nth-child(2) h3 {
+  color: #047857;
+}
+
+/* Career Growth - Amber */
+.feature-card:nth-child(3) {
+  background: #FEFCE8;
+  border-top: 4px solid #F59E0B;
+}
+.feature-card:nth-child(3) h3 {
+  color: #B45309;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.feature-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card p {
+  color: #4B5563;
+  line-height: 1.7;
+}
+
+/* Value Section */
+.value-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem 0 4rem;
+}
+
+.value-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.value-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.value-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.value-card li {
+  padding: 0.5rem 0;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.value-card li::before {
+  content: "•";
+  color: var(--accent);
+  font-size: 1.5rem;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Footer */
+.app-footer {
+  margin-top: auto;
+  padding: 1.5rem 0;
+  border-top: 1px solid #E5E7EB;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.copyright {
+  color: #6B7280;
+}
+
+.location {
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .gradient-text {
+    font-size: 2.2rem;
+  }
+  
+  .hero-description {
+    font-size: 1.1rem;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+  }
+  
+  .search-container {
+    flex-direction: column;
+  }
+  
+  .search-btn {
+    padding: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gradient-text {
+    font-size: 1.8rem;
+  }
+  
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .value-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .feature-card {
+    padding: 1.5rem;
+  }
+}

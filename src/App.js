@@ -1,59 +1,42 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
-import LoginPage from "./features/login/Login";
+import Login from "./features/login/Login";  // Changed from LoginPage to Login
+import Dashboard from "./features/dashboard/Dashboard";  // You'll need to create this
 import SignupPage from "./features/signup/Signup";
 import UploadResumePage from "./features/uploadResume/UploadResume";
 import ResultPage from "./features/result/ResultPage";
+import HomePage from "./features/home/HomePage";
 import "./index.css";
 
 export default function App() {
   return (
     <Router>
+      <Navbar />
       <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        overflow: 'hidden',
+        flex: 1,
+        overflowY: 'auto',
+        padding: '1rem',
         display: 'flex',
-        flexDirection: 'column'
+        flexDirection: 'column',
+        position: 'relative',
+        zIndex: 1
       }}>
-        <Navbar />
-        
-        <div style={{
-          flex: 1,
-          overflowY: 'auto',
-          padding: '1rem',
-          display: 'flex',
-          flexDirection: 'column'
-        }}>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <div style={{
-                  flex: 1,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'center',
-                  alignItems: 'center'
-                }}>
-                  {/* Your home page content goes here */}
-                </div>
-              }
-            />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/signup" element={<SignupPage />} />
-            <Route path="/upload-resume" element={<UploadResumePage />} />
-            <Route path="/results" element={<ResultPage />} />
-          </Routes>
-        </div>
-        
-        <Footer />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/upload-resume" element={<UploadResumePage />} />
+          <Route path="/results" element={<ResultPage />} />
+          <Route path="/job-listings" element={<div>Job Listings Page</div>} />
+          <Route path="/skills-analysis" element={<div>Skills Analysis Page</div>} />
+          {/* Redirect any unknown paths to login */}
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
       </div>
+      <Footer />
     </Router>
   );
 }
